@@ -138,7 +138,7 @@ function merge(input) {
       amount: cents / 100,
       sources: [...new Set(group.map(record => record.source))].sort(),
     };
-  });
+  }).filter(client => client.amount >= 200);
 
   return {
     clients,
